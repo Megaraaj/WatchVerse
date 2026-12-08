@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Placed — WatchVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f4f1;
+      --card:      #ffffff;
+      --border:    #e4e2db;
+      --text:      #1a1a1a;
+      --muted:     #7a7a72;
+      --success-bg: #edf7ed;
+      --success-border: #b7e0b7;
+      --success-text: #2e7d32;
+      --gold:      #c9a96e;
+      --gold-light: #e8c88a;
+      --tag-bg:    #edf7ed;
+      --tag-color: #2e7d32;
+      --tag-border: #b7e0b7;
+      --meta-bg:   #f9f8f5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #111110;
+        --card:      #1e1e1c;
+        --border:    #2e2e2b;
+        --text:      #f0ede6;
+        --muted:     #888880;
+        --success-bg: #0f2a0f;
+        --success-border: #1f5c1f;
+        --success-text: #81c784;
+        --meta-bg:   #181816;
+        --tag-bg:    #0f2a0f;
+        --tag-color: #81c784;
+        --tag-border: #1f5c1f;
+      }
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+
+    .icon-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .icon-ring i {
+      font-size: 32px;
+      color: var(--success-text);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+      text-align: left;
+    }
+
+    .meta-item {
+      background: var(--meta-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      border: 1px solid var(--tag-border);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 0.75rem;
+      transition: opacity 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover { opacity: 0.82; }
+
+    .btn-ghost {
+      display: block;
+      width: 100%;
+      padding: 0.8rem 1.25rem;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-ghost:hover { background: var(--meta-bg); }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { background: var(--gold); color: #1a1a1a; }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.25rem; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="icon-ring">
+      <i class="ti ti-check"></i>
+    </div>
+
+    <p class="eyebrow">WatchVerse</p>
+    <h1>Order confirmed</h1>
+    <p class="subtitle">
+      Your timepiece is on its way.<br>
+      A confirmation has been sent to your email.
+    </p>
+
+    <hr />
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <p class="meta-label">Order ID</p>
+        <p class="meta-value">#WV-20847</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Est. delivery</p>
+        <p class="meta-value">3–5 business days</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Payment</p>
+        <p class="meta-value">•••• 4291</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Status</p>
+        <p class="meta-value"><span class="tag">Processing</span></p>
+      </div>
+    </div>
+
+    <a href="/" class="btn-primary">Go to home</a>
+    <a href="/orders" class="btn-ghost">View my orders</a>
+  </div>
+
+</body>
+</html>

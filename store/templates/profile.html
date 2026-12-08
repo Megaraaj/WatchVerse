@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — WatchVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C8A96E; --gold-light: #E2C89A;
+  --bg-dark: #0D0D0D; --bg-card: #161616; --bg-card2: #1E1E1E;
+  --border: rgba(200,169,110,0.2); --border-strong: rgba(200,169,110,0.45);
+  --text-primary: #F5F0E8; --text-muted: #8A8070;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s ease;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-primary); min-height: 100vh; }
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem; border-bottom: 0.5px solid var(--border);
+  background: rgba(13,13,13,0.95); position: sticky; top: 0; z-index: 100;
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; transition: color var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+
+.page-wrap { max-width: 600px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+  margin-bottom: 2rem; transition: color var(--transition);
+}
+.back-link:hover { color: var(--gold); }
+
+/* AVATAR */
+.profile-header {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 0.4s ease both;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(200,169,110,0.12); border: 0.5px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--gold); flex-shrink: 0;
+}
+.profile-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 500; }
+.profile-since { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* INFO CARD */
+.info-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 0; border-bottom: 0.5px solid var(--border);
+}
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-row:first-child { padding-top: 0; }
+.info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.info-value { font-size: 0.9rem; color: var(--text-primary); }
+
+/* QUICK ACTIONS */
+.section-title {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted); margin-bottom: 0.75rem;
+}
+
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+
+.action-btn {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); text-decoration: none;
+  transition: all var(--transition); cursor: pointer;
+}
+.action-btn:hover { border-color: var(--border-strong); background: var(--bg-card2); }
+.action-icon { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.action-label { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+.action-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+.btn-home {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; padding: 0.75rem;
+  background: transparent; border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-muted);
+  text-decoration: none; font-size: 0.875rem;
+  transition: all var(--transition);
+}
+.btn-home:hover { border-color: var(--border-strong); color: var(--gold); }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">WatchVerse</a>
+  <div class="nav-links">
+    <a href="/cart/">Cart</a>
+    <a href="/orders/">Orders</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <a href="/" class="back-link">← Back to Home</a>
+
+  <div class="profile-header">
+    <div class="avatar">{{ user.username|first|upper }}</div>
+    <div>
+      <div class="profile-name">{{ user.username }}</div>
+      <div class="profile-since">WatchVerse Member</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-row">
+      <span class="info-label">Username</span>
+      <span class="info-value">{{ user.username }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Email</span>
+      <span class="info-value">{{ user.email }}</span>
+    </div>
+  </div>
+
+  <p class="section-title">Quick Actions</p>
+  <div class="actions-grid">
+    <a href="/cart/" class="action-btn">
+      <div class="action-icon">🛒</div>
+      <div class="action-label">My Cart</div>
+      <div class="action-sub">View items in cart</div>
+    </a>
+    <a href="/orders/" class="action-btn">
+      <div class="action-icon">📦</div>
+      <div class="action-label">My Orders</div>
+      <div class="action-sub">Track purchases</div>
+    </a>
+  </div>
+
+  <a href="/" class="btn-home">← Back to Home</a>
+</div>
+</body>
+</html>

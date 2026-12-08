@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Placed — WatchVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C8A96E; --gold-light: #E2C89A;
+  --bg-dark: #0D0D0D; --bg-card: #161616;
+  --border: rgba(200,169,110,0.2); --border-strong: rgba(200,169,110,0.45);
+  --text-primary: #F5F0E8; --text-muted: #8A8070;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s ease;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem; border-bottom: 0.5px solid var(--border);
+  background: rgba(13,13,13,0.95);
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; transition: color var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+
+main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+
+.success-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 3rem 2.5rem;
+  text-align: center; max-width: 480px; width: 100%;
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+.checkmark {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(200,169,110,0.1); border: 0.5px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.75rem;
+}
+.checkmark svg { width: 28px; height: 28px; stroke: var(--gold); stroke-width: 2; fill: none; }
+
+.success-title {
+  font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 500;
+  color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: 0.02em;
+}
+.success-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+.total-block {
+  background: rgba(200,169,110,0.06); border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+.total-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.4rem; }
+.total-amount { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+
+.actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem; border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em;
+  cursor: pointer; text-decoration: none; transition: all var(--transition);
+  border: 0.5px solid var(--border-strong); background: transparent; color: var(--gold);
+}
+.btn:hover { background: var(--gold); color: #0D0D0D; border-color: var(--gold); }
+.btn-primary { background: var(--gold); color: #0D0D0D; border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+.confetti-line {
+  font-size: 0.8rem; color: var(--text-muted); margin-top: 1.5rem;
+  padding-top: 1.5rem; border-top: 0.5px solid var(--border);
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">WatchVerse</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/orders/">Orders</a>
+    <a href="/cart/">Cart</a>
+  </div>
+</nav>
+<main>
+  <div class="success-card">
+    <div class="checkmark">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 class="success-title">Order Placed</h1>
+    <p class="success-sub">Your timepiece is on its way. We'll notify you when it ships.</p>
+
+    <div class="total-block">
+      <div class="total-label">Total Paid</div>
+      <div class="total-amount">₹{{ total }}</div>
+    </div>
+
+    <div class="actions">
+      <a href="/" class="btn">← Home</a>
+      <a href="/orders/" class="btn btn-primary">View Orders</a>
+    </div>
+
+    <p class="confetti-line">Thank you for shopping with WatchVerse.</p>
+  </div>
+</main>
+</body>
+</html>

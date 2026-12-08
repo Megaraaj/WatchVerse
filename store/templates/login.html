@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — WatchVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C8A96E; --gold-light: #E2C89A;
+  --bg-dark: #0D0D0D; --bg-card: #161616;
+  --border: rgba(200,169,110,0.2); --border-strong: rgba(200,169,110,0.45);
+  --text-primary: #F5F0E8; --text-muted: #8A8070;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s ease;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark); color: var(--text-primary);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem; border-bottom: 0.5px solid var(--border);
+  background: rgba(13,13,13,0.95);
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-decoration: none; }
+
+main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; }
+
+.login-wrap {
+  width: 100%; max-width: 400px;
+  animation: fadeUp 0.45s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.login-header { text-align: center; margin-bottom: 2rem; }
+.login-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.6rem; }
+.login-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; letter-spacing: 0.02em; }
+
+.login-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 2rem 2rem 2rem;
+}
+
+/* Style Django form fields */
+.login-card p { margin-bottom: 1.25rem; }
+.login-card label {
+  display: block; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem;
+}
+.login-card input[type="text"],
+.login-card input[type="password"],
+.login-card input[type="email"] {
+  width: 100%; padding: 0.75rem 1rem;
+  background: #0D0D0D; border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  font-family: 'Inter', sans-serif; font-size: 0.9rem;
+  outline: none; transition: border-color var(--transition);
+}
+.login-card input:focus { border-color: var(--gold); }
+.login-card input::placeholder { color: var(--text-muted); }
+
+.btn-login {
+  width: 100%; padding: 0.85rem;
+  background: var(--gold); color: #0D0D0D;
+  border: none; border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 0.06em; cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-login:hover { background: var(--gold-light); }
+
+.login-footer { text-align: center; margin-top: 1.5rem; }
+.login-footer a {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-decoration: none; transition: color var(--transition);
+}
+.login-footer a:hover { color: var(--gold); }
+
+.divider { height: 0.5px; background: var(--border); margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">WatchVerse</a>
+</nav>
+
+<main>
+  <div class="login-wrap">
+    <div class="login-header">
+      <div class="login-eyebrow">Welcome back</div>
+      <h1 class="login-title">Sign in to WatchVerse</h1>
+    </div>
+
+    <div class="login-card">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="divider"></div>
+        <button type="submit" class="btn-login">Sign In</button>
+      </form>
+    </div>
+
+    <div class="login-footer">
+      <a href="/">← Back to Home</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

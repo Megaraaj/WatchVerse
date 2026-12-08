@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders — WatchVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C8A96E; --gold-light: #E2C89A;
+  --bg-dark: #0D0D0D; --bg-card: #161616; --bg-card2: #1E1E1E;
+  --border: rgba(200,169,110,0.2); --border-strong: rgba(200,169,110,0.45);
+  --text-primary: #F5F0E8; --text-muted: #8A8070;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s ease;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-primary); min-height: 100vh; }
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem; border-bottom: 0.5px solid var(--border);
+  background: rgba(13,13,13,0.95); position: sticky; top: 0; z-index: 100;
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; transition: color var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+
+.page-wrap { max-width: 860px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+  margin-bottom: 2rem; transition: color var(--transition);
+}
+.back-link:hover { color: var(--gold); }
+
+.page-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.25rem; }
+.page-subtitle { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 2rem; }
+
+.order-item {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: grid; grid-template-columns: 110px 1fr;
+  gap: 1.5rem; align-items: start;
+  margin-bottom: 1rem; transition: border-color var(--transition);
+  animation: fadeIn 0.35s ease both;
+}
+.order-item:hover { border-color: var(--border-strong); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.order-img {
+  width: 110px; height: 110px; object-fit: cover;
+  border-radius: var(--radius-sm); background: var(--bg-card2);
+  border: 0.5px solid var(--border); display: block;
+}
+
+.order-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.3rem; }
+.order-brand { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+
+.order-meta { display: flex; gap: 2rem; flex-wrap: wrap; }
+.meta-group .meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
+.meta-group .meta-value { font-size: 0.95rem; margin-top: 0.15rem; }
+.meta-group .meta-value.price { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+.status-badge {
+  display: inline-block; font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.25rem 0.75rem;
+  background: rgba(200,169,110,0.1); border: 0.5px solid var(--border-strong);
+  border-radius: 20px; color: var(--gold); margin-top: 0.75rem;
+}
+
+.empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
+.empty-state h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem; border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em;
+  cursor: pointer; text-decoration: none; transition: all var(--transition);
+  border: 0.5px solid var(--border-strong); background: transparent; color: var(--gold);
+}
+.btn:hover { background: var(--gold); color: #0D0D0D; border-color: var(--gold); }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">WatchVerse</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/profile/">Profile</a>
+    <a href="/cart/">Cart</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <a href="/" class="back-link">← Back to Home</a>
+
+  <h1 class="page-title">My Orders</h1>
+  <p class="page-subtitle">Your purchase history</p>
+
+  {% if orders %}
+    {% for order in orders %}
+    <div class="order-item">
+      <img src="{{ order.product.image }}" alt="{{ order.product.name }}" class="order-img">
+      <div>
+        <div class="order-name">{{ order.product.name }}</div>
+        <div class="order-brand">{{ order.product.brand }}</div>
+        <div class="order-meta">
+          <div class="meta-group">
+            <div class="meta-label">Price</div>
+            <div class="meta-value price">₹{{ order.product.price }}</div>
+          </div>
+          <div class="meta-group">
+            <div class="meta-label">Quantity</div>
+            <div class="meta-value">{{ order.quantity }}</div>
+          </div>
+        </div>
+        <div class="status-badge">Processing</div>
+      </div>
+    </div>
+    {% endfor %}
+
+  {% else %}
+    <div class="empty-state">
+      <h2>No orders yet</h2>
+      <p>Your purchased timepieces will appear here.</p>
+      <br>
+      <a href="/" class="btn">Shop Now</a>
+    </div>
+  {% endif %}
+</div>
+</body>
+</html>

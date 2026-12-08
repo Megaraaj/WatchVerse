@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart — WatchVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C8A96E; --gold-light: #E2C89A;
+  --bg-dark: #0D0D0D; --bg-card: #161616; --bg-card2: #1E1E1E;
+  --border: rgba(200,169,110,0.2); --border-strong: rgba(200,169,110,0.45);
+  --text-primary: #F5F0E8; --text-muted: #8A8070;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s ease;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-primary); min-height: 100vh; }
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem; border-bottom: 0.5px solid var(--border);
+  background: rgba(13,13,13,0.95); position: sticky; top: 0; z-index: 100;
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; transition: color var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+
+.page-wrap { max-width: 860px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+  margin-bottom: 2rem; transition: color var(--transition);
+}
+.back-link:hover { color: var(--gold); }
+
+.page-header { margin-bottom: 2rem; }
+.page-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; letter-spacing: 0.02em; }
+.page-subtitle { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* CART ITEM */
+.cart-item {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: grid; grid-template-columns: 110px 1fr auto;
+  gap: 1.5rem; align-items: center;
+  margin-bottom: 1rem; transition: border-color var(--transition);
+  animation: fadeIn 0.35s ease both;
+}
+.cart-item:hover { border-color: var(--border-strong); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.item-img {
+  width: 110px; height: 110px; object-fit: cover;
+  border-radius: var(--radius-sm); background: var(--bg-card2);
+  border: 0.5px solid var(--border);
+  display: block;
+}
+
+.item-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.4rem; }
+.item-brand { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+.item-meta { display: flex; gap: 1.5rem; }
+.meta-group { }
+.meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
+.meta-value { font-size: 0.95rem; color: var(--text-primary); margin-top: 0.1rem; }
+.meta-value.price { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1.1rem; border-radius: var(--radius-sm);
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+  cursor: pointer; text-decoration: none; transition: all var(--transition);
+  border: 0.5px solid var(--border-strong); background: transparent; color: var(--gold);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--gold); color: #0D0D0D; border-color: var(--gold); }
+.btn-primary { background: var(--gold); color: #0D0D0D; border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-danger { border-color: rgba(220,80,80,0.35); color: #E05555; }
+.btn-danger:hover { background: #E05555; color: #fff; border-color: #E05555; }
+
+/* CART FOOTER */
+.cart-footer {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap;
+}
+.total-section .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.total-section .amount { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--gold); margin-top: 0.2rem; }
+
+/* EMPTY */
+.empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
+.empty-state h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-muted); margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">WatchVerse</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/profile/">Profile</a>
+    <a href="/orders/">Orders</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <a href="/" class="back-link">← Back to Home</a>
+
+  <div class="page-header">
+    <h1 class="page-title">My Cart</h1>
+    <p class="page-subtitle">Review your selections</p>
+  </div>
+
+  {% if cart_items %}
+    {% for item in cart_items %}
+    <div class="cart-item">
+      <img src="{{ item.product.image }}" alt="{{ item.product.name }}" class="item-img">
+      <div>
+        <div class="item-name">{{ item.product.name }}</div>
+        <div class="item-brand">{{ item.product.brand }}</div>
+        <div class="item-meta">
+          <div class="meta-group">
+            <div class="meta-label">Price</div>
+            <div class="meta-value price">₹{{ item.product.price }}</div>
+          </div>
+          <div class="meta-group">
+            <div class="meta-label">Qty</div>
+            <div class="meta-value">{{ item.quantity }}</div>
+          </div>
+        </div>
+      </div>
+      <a href="/remove-from-cart/{{ item.id }}/" class="btn btn-danger">Remove</a>
+    </div>
+    {% endfor %}
+
+    <div class="cart-footer">
+      <div class="total-section">
+        <div class="label">Total</div>
+        <div class="amount">₹{{ total }}</div>
+      </div>
+      <a href="/checkout/" class="btn btn-primary">Proceed to Checkout →</a>
+    </div>
+
+  {% else %}
+    <div class="empty-state">
+      <h2>Your cart is empty</h2>
+      <p>Browse our collection and add a timepiece.</p>
+      <br>
+      <a href="/" class="btn">Explore Collection</a>
+    </div>
+  {% endif %}
+</div>
+</body>
+</html>
